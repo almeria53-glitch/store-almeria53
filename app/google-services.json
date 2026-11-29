@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "16655536863",
+    "project_id": "almeria53-store",
+    "storage_bucket": "almeria53-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:16655536863:android:ed29df98f2d86378848f6a",
+        "android_client_info": {
+          "package_name": "com.almeria53.store"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlR29Pq9tQYfzM-yi9ZmcPbU7tIIhXY9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
