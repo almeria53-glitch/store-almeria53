@@ -17,7 +17,8 @@ data class AppEntry(
     val icono: String,
     val capturas: List<String>,
     val actualizado: String,
-    val tamanoMb: Double
+    val tamanoMb: Double,
+    val novedades: String = ""
 )
 
 object Catalogo {
@@ -101,7 +102,8 @@ object Catalogo {
                     icono = o.optString("icono"),
                     capturas = caps,
                     actualizado = o.optString("actualizado"),
-                    tamanoMb = o.optDouble("tamanoMb", 0.0)
+                    tamanoMb = o.optDouble("tamanoMb", 0.0),
+                    novedades = o.optString("novedades")
                 )
             )
         }

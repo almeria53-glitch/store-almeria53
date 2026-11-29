@@ -119,6 +119,22 @@ fun DetalleScreen(estado: TiendaEstado, paquete: String, onVolver: () -> Unit) {
                     }
                 }
             }
+            if (app.novedades.isNotBlank()) {
+                item {
+                    Text(
+                        text = "Novedades de la versión " + app.version,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp)
+                    )
+                    Text(
+                        text = app.novedades,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+            }
             if (app.descripcion.isNotBlank()) {
                 item {
                     Text(
