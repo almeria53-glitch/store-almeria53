@@ -199,6 +199,12 @@ fun ListaScreen(
                                 )
                                 Spacer(modifier = Modifier.padding(top = 6.dp))
                                 Text(
+                                    text = estado.frase,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Spacer(modifier = Modifier.padding(top = 6.dp))
+                                Text(
                                     text = estado.apps.size.toString() +
                                         (if (estado.apps.size == 1) " app disponible" else " apps disponibles"),
                                     color = Color.White.copy(alpha = 0.9f)

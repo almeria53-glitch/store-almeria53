@@ -12,8 +12,8 @@ android {
         applicationId = "com.almeria53.store"
         minSdk = 24
         targetSdk = 34
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "1.8"
     }
 
     // Firma FIJA: siempre la misma llave, para que cada versión nueva
