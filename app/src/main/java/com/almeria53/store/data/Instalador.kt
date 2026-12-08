@@ -87,12 +87,28 @@ object Instalador {
         return destino
     }
 
-    /** Abre el instalador de Android con el APK descargado. */
+    /** Instala el APK con PackageInstaller; las actualizaciones no piden confirmación (Android 12+). */
     fun instalar(context: Context, archivo: File) {
-        val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", archivo)
-        val intento = Intent(Intent.ACTION_VIEW)
-        intento.setDataAndType(uri, "application/vnd.android.package-archive")
-        intento.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intento)
+        val instalador = context.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+        if (Build.VERSION.SDK_INT >= 31) {
+            params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
+        val sesionId = instalador.createSession(params)
+        instalador.openSession(sesionId).use { sesion ->
+            archivo.inputStream().use { entrada ->
+                sesion.openWrite("app", 0, archivo.length()).use { salida ->
+                    entrada.copyTo(salida)
+                    sesion.fsync(salida)
+                }
+            }
+            val intento = Intent(context, ResultadoInstalacionReceiver::class.java)
+            val pi = PendingIntent.getBroadcast(
+                context, sesionId, intento,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+            )
+            sesion.commit(pi.intentSender)
+        }
     }
 }
+\n\nimport android.app.PendingIntent\nimport android.content.pm.PackageInstaller\n
