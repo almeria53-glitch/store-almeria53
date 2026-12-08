@@ -1,4 +1,6 @@
 package com.almeria53.store.data
+import android.app.PendingIntent
+import android.content.pm.PackageInstaller
 
 import android.content.Context
 import android.content.Intent
@@ -111,4 +113,3 @@ object Instalador {
         }
     }
 }
-\n\nimport android.app.PendingIntent\nimport android.content.pm.PackageInstaller\n
